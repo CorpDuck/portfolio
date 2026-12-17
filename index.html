@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mark Druzheliubov — Portfolio | BUT Réseaux &amp; Télécommunications</title>
+  <meta name="description" content="Portfolio bilingue (FR/EN) de Mark Druzheliubov — Étudiant en BUT Réseaux &amp; Télécommunications à l'IUT de Béziers. Permis B &amp; Véhiculé." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B1120',
+            surface: '#111827',
+            cyanAccent: '#38BDF8',
+            indigoAccent: '#6366F1',
+            emeraldAccent: '#10B981',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Dark Theme & Subtle Engineering Grid Background */
+    body {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 88% 28%, rgba(99, 102, 241, 0.09) 0%, transparent 42%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-attachment: fixed;
+    }
+
+    /* Glassmorphism Card Utility */
+    .glass-card {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 12px 32px -10px rgba(56, 189, 248, 0.14);
+    }
+
+    /* Terminal Cursor Blink */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1.1s infinite;
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+
+    /* Clean Print / PDF Export Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        background-image: none !important;
+      }
+      header, .no-print {
+        display: none !important;
+      }
+      .glass-card {
+        background: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+        color: #0F172A !important;
+        break-inside: avoid;
+      }
+      .text-slate-300, .text-slate-400, .text-slate-200 {
+        color: #334155 !important;
+      }
+      .text-white {
+        color: #0F172A !important;
+      }
+      .text-cyanAccent {
+        color: #0284C7 !important;
+      }
+      .text-indigoAccent {
+        color: #4F46E5 !important;
+      }
+      .text-emeraldAccent {
+        color: #059669 !important;
+      }
+      section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanAccent/30 selection:text-white overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-midnight/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18">
+        
+        <!-- Brand Monogram -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanAccent shadow-[0_0_10px_#38BDF8] group-hover:scale-125 transition-transform"></span>
+          <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-white">
+            MD <span class="text-cyanAccent">//</span> R&amp;T
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-300" aria-label="Navigation principale">
+          <a href="#about" data-i18n="nav_about" class="hover:text-cyanAccent transition-colors py-1">À propos</a>
+          <a href="#curriculum" data-i18n="nav_curriculum" class="hover:text-cyanAccent transition-colors py-1">Programme &amp; TP</a>
+          <a href="#projects" data-i18n="nav_projects" class="hover:text-cyanAccent transition-colors py-1">Projets SAÉ</a>
+          <a href="#experience" data-i18n="nav_experience" class="hover:text-cyanAccent transition-colors py-1">Expériences</a>
+          <a href="#skills" data-i18n="nav_skills" class="hover:text-cyanAccent transition-colors py-1">Compétences</a>
+          <a href="#education" data-i18n="nav_education" class="hover:text-cyanAccent transition-colors py-1">Formation</a>
+          <a href="#contact" data-i18n="nav_contact" class="hover:text-cyanAccent transition-colors py-1">Contact</a>
+        </nav>
+
+        <!-- Right Controls: FR/EN Language Switcher + PDF Export + Mobile Menu Button -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          
+          <!-- Tactile FR / EN Segmented Switcher -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-slate-900/90 border border-slate-700/80 shadow-inner" role="group" aria-label="Language Switcher">
+            <button
+              id="btn-lang-fr"
+              type="button"
+              onclick="setLanguage('fr')"
+              class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition-all duration-200 bg-cyanAccent text-midnight shadow-sm"
+            >
+              FR
+            </button>
+            <button
+              id="btn-lang-en"
+              type="button"
+              onclick="setLanguage('en')"
+              class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition-all duration-200 text-slate-400 hover:text-white"
+            >
+              EN
+            </button>
+          </div>
+
+          <!-- Print / Export PDF Button -->
+          <button
+            type="button"
+            onclick="window.print()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 border border-slate-700/80 transition-all hover:border-cyanAccent/50"
+            title="Imprimer ou enregistrer en PDF"
+          >
+            <svg class="w-3.5 h-3.5 text-cyanAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span data-i18n="btn_pdf">Exporter PDF</span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-slate-200 hover:text-cyanAccent focus:outline-none"
+          >
+            <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-midnight/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" data-i18n="nav_about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/80 hover:text-cyanAccent">À propos</a>
+      <a href="#curriculum" data-i18n="nav_curriculum" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/80 hover:text-cyanAccent">Programme &amp; TP</a>
+      <a href="#projects" data-i18n="nav_projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/80 hover:text-cyanAccent">Projets SAÉ</a>
+      <a href="#experience" data-i18n="nav_experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/80 hover:text-cyanAccent">Expériences</a>
+      <a href="#skills" data-i18n="nav_skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/80 hover:text-cyanAccent">Compétences</a>
+      <a href="#education" data-i18n="nav_education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/80 hover:text-cyanAccent">Formation</a>
+      <a href="#contact" data-i18n="nav_contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/80 hover:text-cyanAccent">Contact</a>
+      <div class="pt-2 border-t border-slate-800">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700"
+        >
+          <svg class="w-4 h-4 text-cyanAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span data-i18n="btn_pdf">Exporter PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ==================== 1. HERO SECTION (STARTS DIRECTLY WITH H1) ==================== -->
+    <section class="pt-12 pb-16 md:pt-20 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Column: H1, Subtitle, Badges, Bio Summary & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Mark <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanAccent to-indigoAccent">Druzheliubov</span>
+            </h1>
+            <p data-i18n="hero_subtitle" class="text-lg sm:text-xl font-semibold text-slate-200 leading-snug">
+              Étudiant en 1ère année de BUT Réseaux &amp; Télécommunications (IUT de Béziers)
+            </p>
+          </div>
+
+          <!-- Key Status & Mobility Badges -->
+          <div class="flex flex-wrap gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-8 4h8m-4 4v3m-6-3h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="badge_car">Permis B &amp; Véhiculé</span>
+            </span>
+
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-cyanAccent/15 text-cyanAccent border border-cyanAccent/30">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span data-i18n="badge_langs">4 Langues (FR / EN / UK / RU)</span>
+            </span>
+
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-indigoAccent/15 text-indigo-300 border border-indigoAccent/35">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="badge_target">Recherche Stage / Alternance / Job Étudiant</span>
+            </span>
+          </div>
+
+          <!-- Bio Summary -->
+          <p data-i18n="hero_summary" class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
+            Étudiant à l'Université de Montpellier (IUT de Béziers), j'allie une solide formation en réseaux, télécommunications et systèmes Linux à un parcours professionnel démarré dès 14 ans. Entièrement mobile grâce à mon permis B et mon véhicule personnel, je suis prêt à m'investir dans des projets techniques exigeants.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-cyanAccent hover:bg-sky-300 text-midnight shadow-lg shadow-cyanAccent/20 transition-all hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+              </svg>
+              <span data-i18n="hero_cta_projects">Voir mes Projets SAÉ</span>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 hover:border-cyanAccent/50 transition-all hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4 text-cyanAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="hero_cta_contact">Me contacter</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Simulated Terminal Widget -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden bg-[#0D1323] border border-slate-700/80 shadow-2xl shadow-cyanAccent/10">
+            
+            <!-- Terminal Header Bar -->
+            <div class="flex items-center justify-between px-4 py-3 bg-slate-900/95 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+              </div>
+              <span class="font-mono text-xs text-slate-400">mark@iut-beziers:~</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-800 text-cyanAccent">zsh</span>
+            </div>
+
+            <!-- Interactive Terminal File Tabs -->
+            <div class="flex border-b border-slate-800 bg-slate-900/60 font-mono text-xs">
+              <button
+                id="tab-profile"
+                type="button"
+                onclick="switchTerminalTab('profile')"
+                class="flex-1 py-2.5 px-3 sm:px-4 text-left flex items-center gap-2 border-b-2 border-cyanAccent bg-slate-800/50 text-cyanAccent font-semibold transition-colors"
+              >
+                <span class="text-emeraldAccent">●</span> profile.yml
+              </button>
+              <button
+                id="tab-mobility"
+                type="button"
+                onclick="switchTerminalTab('mobility')"
+                class="flex-1 py-2.5 px-3 sm:px-4 text-left flex items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors"
+              >
+                <span class="text-indigoAccent">$</span> mobility_&amp;_goals.sh
+              </button>
+            </div>
+
+            <!-- Terminal Dynamic Body -->
+            <div id="terminal-content" class="p-5 font-mono text-xs sm:text-sm leading-relaxed text-slate-300 min-h-[305px] overflow-x-auto">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT & MOBILITY ==================== -->
+    <section id="about" class="py-16 border-t border-slate-800/70 reveal">
+      <div class="space-y-8">
+        
+        <!-- Section Header -->
+        <div class="space-y-2">
+          <div data-i18n="sec_01_kicker" class="font-mono text-xs uppercase tracking-widest text-cyanAccent">01 // PROFIL &amp; MOBILITÉ</div>
+          <h2 data-i18n="about_title" class="text-2xl sm:text-3xl font-bold text-white">À propos &amp; Mobilité</h2>
+        </div>
+
+        <!-- Bio Story + Dedicated Mobility Highlight Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Story Card (7 cols) -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-4 text-slate-300 text-base leading-relaxed">
+              <p data-i18n="about_p1">
+                Dès l'âge de 14 ans, j'ai choisi d'acquérir une expérience concrète du monde du travail en acceptant des missions variées : service en salle, soutien logistique lors d'événements sportifs et gestion polyvalente en camping. Ce démarrage précoce m'a appris l'autonomie, la résistance au stress et la capacité à m'intégrer rapidement dans n'importe quelle équipe.
+              </p>
+              <p data-i18n="about_p2">
+                Titulaire d’un double baccalauréat franco-ukrainien et parlant quatre langues, je me consacre aujourd’hui à mes études dans le cadre du cursus de premier cycle « Réseaux &amp; Télécommunications » à l’Institut universitaire de technologie de Béziers (IUT de Béziers)
+              </p>
+            </div>
+
+            <!-- Soft Skills Pills -->
+            <div class="pt-4 border-t border-slate-800/80 space-y-2.5">
+              <div data-i18n="soft_label" class="font-mono text-xs uppercase tracking-wider text-slate-400">Savoir-être &amp; Qualités</div>
+              <div class="flex flex-wrap gap-2">
+                <span data-i18n="soft_1" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/25">Souriant</span>
+                <span data-i18n="soft_2" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigoAccent/15 text-indigo-300 border border-indigoAccent/30">Ponctuel</span>
+                <span data-i18n="soft_3" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/25">Sociable</span>
+                <span data-i18n="soft_4" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30">Autonome</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dedicated Mobility & Languages Column (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Dedicated Mobility Highlight Card: Permis B & Véhiculé -->
+            <div class="rounded-2xl p-6 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-emeraldAccent/15 border border-emeraldAccent/40 shadow-lg shadow-emeraldAccent/5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="p-2.5 rounded-xl bg-emeraldAccent/15 text-emeraldAccent">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-8 4h8m-4 4v3m-6-3h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <h3 data-i18n="mob_card_title" class="font-bold text-lg text-white">Permis B &amp; Véhiculé</h3>
+                </div>
+                <span data-i18n="mob_badge" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-emeraldAccent/20 text-emeraldAccent font-semibold">100% Autonome</span>
+              </div>
+              <p data-i18n="mob_card_desc" class="text-sm text-slate-300 leading-relaxed">
+                Titulaire du permis B et disposant de mon véhicule personnel, je bénéficie d'une mobilité géographique totale sur Béziers, Narbonne, Montpellier et toute la région Occitanie pour un job étudiant, un stage ou une alternance.
+              </p>
+            </div>
+
+            <!-- Languages Card -->
+            <div class="glass-card rounded-2xl p-6 space-y-4">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-cyanAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 data-i18n="lang_block_title" class="font-bold text-lg text-white">Langues (4 langues maîtrisées)</h3>
+              </div>
+
+              <div class="space-y-3">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs sm:text-sm">
+                    <span data-i18n="lang_uk_ru" class="font-semibold text-slate-200">Ukrainien &amp; Russe</span>
+                    <span data-i18n="lang_native" class="font-mono text-xs text-emeraldAccent">Langues maternelles</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-cyanAccent to-indigoAccent w-full"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs sm:text-sm">
+                    <span data-i18n="lang_fr" class="font-semibold text-slate-200">Français</span>
+                    <span data-i18n="lang_fr_lvl" class="font-mono text-xs text-cyanAccent">Niveau académique (C1)</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-cyanAccent to-indigoAccent w-[94%]"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs sm:text-sm">
+                    <span data-i18n="lang_en" class="font-semibold text-slate-200">Anglais</span>
+                    <span data-i18n="lang_en_lvl" class="font-mono text-xs text-indigo-300">Courant &amp; Technique (C1)</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-cyanAccent to-indigoAccent w-[90%]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. UNIVERSITY CURRICULUM & KEY LAB WORK ==================== -->
+    <section id="curriculum" class="py-16 border-t border-slate-800/70 reveal">
+      <div class="space-y-10">
+        
+        <!-- Section Header -->
+        <div class="space-y-2">
+          <div data-i18n="sec_02_kicker" class="font-mono text-xs uppercase tracking-widest text-cyanAccent">02 // IUT DE BÉZIERS • PROGRAMME NATIONAL</div>
+          <h2 data-i18n="curr_title" class="text-2xl sm:text-3xl font-bold text-white">Programme BUT R&amp;T (1ère Année) &amp; Travaux Pratiques Marquants</h2>
+          <p data-i18n="curr_intro" class="text-sm sm:text-base text-slate-400 max-w-3xl">
+            La première année du Bachelor Universitaire de Technologie Réseaux &amp; Télécommunications à l'IUT de Béziers repose sur 3 compétences fondamentales déclinées chaque semaine en travaux pratiques (TP) et Situations d'Apprentissage et d'Évaluation (SAÉ).
+          </p>
+        </div>
+
+        <!-- 3 Core Competencies -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          
+          <!-- Competency 1: Administrer -->
+          <div class="glass-card rounded-2xl p-6 space-y-3 border-t-2 border-t-cyanAccent">
+            <div data-i18n="comp_1_kicker" class="font-mono text-xs font-bold text-cyanAccent">COMPÉTENCE 01 // ADMINISTRER</div>
+            <h3 data-i18n="comp_1_title" class="font-bold text-lg text-white">Administrer les réseaux et l'Internet</h3>
+            <p data-i18n="comp_1_desc" class="text-sm text-slate-300 leading-relaxed">
+              Architecture des réseaux locaux, routage et commutation, adressage IPv4/IPv6, services réseau (DHCP, DNS) et administration des systèmes Linux.
+            </p>
+          </div>
+
+          <!-- Competency 2: Connecter -->
+          <div class="glass-card rounded-2xl p-6 space-y-3 border-t-2 border-t-indigoAccent">
+            <div data-i18n="comp_2_kicker" class="font-mono text-xs font-bold text-indigo-300">COMPÉTENCE 02 // CONNECTER</div>
+            <h3 data-i18n="comp_2_title" class="font-bold text-lg text-white">Connecter les entreprises et les usagers</h3>
+            <p data-i18n="comp_2_desc" class="text-sm text-slate-300 leading-relaxed">
+              Télécommunications, physique et transmission du signal, câblage cuivre structuré, fibre optique et déploiement des accès sans fil.
+            </p>
+          </div>
+
+          <!-- Competency 3: Programmer -->
+          <div class="glass-card rounded-2xl p-6 space-y-3 border-t-2 border-t-emeraldAccent">
+            <div data-i18n="comp_3_kicker" class="font-mono text-xs font-bold text-emeraldAccent">COMPÉTENCE 03 // PROGRAMMER</div>
+            <h3 data-i18n="comp_3_title" class="font-bold text-lg text-white">Créer des outils informatiques pour les R&amp;T</h3>
+            <p data-i18n="comp_3_desc" class="text-sm text-slate-300 leading-relaxed">
+              Algorithmique, scripting Python pour l'automatisation réseau, technologies web et sensibilisation aux bonnes pratiques de cybersécurité.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- 4 Concrete Hands-On Labs / Projects -->
+        <div class="space-y-4">
+          <h3 data-i18n="labs_subtitle" class="text-lg font-bold text-slate-200">Travaux Pratiques (TP) &amp; Projets Réalisés en Laboratoire</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            
+            <!-- Lab 1 -->
+            <div class="glass-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="lab_1_badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyanAccent/10 text-cyanAccent font-semibold">TP 01 // RÉSEAUX</span>
+                <span data-i18n="lab_1_meta" class="font-mono text-xs text-slate-400">Cisco • Wireshark</span>
+              </div>
+              <h4 data-i18n="lab_1_title" class="font-bold text-lg text-white">TP Architecture Réseau &amp; Switching (Cisco / Wireshark)</h4>
+              <p data-i18n="lab_1_desc" class="text-sm text-slate-300 leading-relaxed">
+                Configuration de réseaux locaux segmentés (VLAN, routage inter-VLAN, adressage IPv4/IPv6) et analyse de trames réseau en temps réel sous Wireshark.
+              </p>
+            </div>
+
+            <!-- Lab 2 -->
+            <div class="glass-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="lab_2_badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-indigoAccent/15 text-indigo-300 font-semibold">TP 02 // TÉLÉCOMS</span>
+                <span data-i18n="lab_2_meta" class="font-mono text-xs text-slate-400">Cuivre • Fibre Optique</span>
+              </div>
+              <h4 data-i18n="lab_2_title" class="font-bold text-lg text-white">TP Télécommunications &amp; Transmission du Signal</h4>
+              <p data-i18n="lab_2_desc" class="text-sm text-slate-300 leading-relaxed">
+                Mesures physiques sur supports cuivre et fibre optique, étude de l'atténuation, modulation de signaux et caractérisation des lignes de transmission.
+              </p>
+            </div>
+
+            <!-- Lab 3 -->
+            <div class="glass-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="lab_3_badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyanAccent/10 text-cyanAccent font-semibold">TP 03 // SYSTÈMES &amp; CODE</span>
+                <span data-i18n="lab_3_meta" class="font-mono text-xs text-slate-400">Debian Linux • Python</span>
+              </div>
+              <h4 data-i18n="lab_3_title" class="font-bold text-lg text-white">TP Administration Linux &amp; Scripting Python</h4>
+              <p data-i18n="lab_3_desc" class="text-sm text-slate-300 leading-relaxed">
+                Gestion de systèmes Debian/Linux en ligne de commande (droits, processus, services réseau) et développement de scripts Python pour le traitement de données et l'automatisation.
+              </p>
+            </div>
+
+            <!-- Lab 4 -->
+            <div class="glass-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="lab_4_badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emeraldAccent/15 text-emeraldAccent font-semibold">SAÉ 04 // CYBERSÉCURITÉ</span>
+                <span data-i18n="lab_4_meta" class="font-mono text-xs text-slate-400">Projet d'équipe • Anglais</span>
+              </div>
+              <h4 data-i18n="lab_4_title" class="font-bold text-lg text-white">SAÉ Sensibilisation à la Cybersécurité (Projet en équipe &amp; Anglais)</h4>
+              <p data-i18n="lab_4_desc" class="text-sm text-slate-300 leading-relaxed">
+                Conception et présentation en anglais d'un projet de sensibilisation aux menaces d'ingénierie sociale (phishing / baiting) et bonnes pratiques d'hygiène numérique.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3B. DEDICATED SAÉ PROJECTS TAB / SHOWCASE ==================== -->
+    <section id="projects" class="py-16 border-t border-slate-800/70 reveal">
+      <div class="space-y-8">
+
+        <!-- Section Header + Project Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <div data-i18n="sec_proj_kicker" class="font-mono text-xs uppercase tracking-widest text-cyanAccent">02B // PORTFOLIO DE PROJETS • SAÉ BUT R&amp;T</div>
+            <h2 data-i18n="proj_section_title" class="text-2xl sm:text-3xl font-bold text-white">Projets SAÉ — Certification Cuivre &amp; Cybersécurité</h2>
+            <p data-i18n="proj_section_sub" class="text-sm sm:text-base text-slate-400 max-w-3xl">
+              Études de cas détaillées issues de mes Situations d'Apprentissage et d'Évaluation : mesures physiques, diagnostic de câblage structuré et sensibilisation aux menaces d'ingénierie sociale.
+            </p>
+          </div>
+
+          <!-- Project Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les projets SAÉ">
+            <button
+              type="button"
+              data-proj-filter="all"
+              onclick="filterProjects('all', this)"
+              data-i18n="proj_tab_all"
+              class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-cyanAccent text-midnight transition-all"
+            >
+              Tous les SAÉ (2)
+            </button>
+            <button
+              type="button"
+              data-proj-filter="sae103"
+              onclick="filterProjects('sae103', this)"
+              data-i18n="proj_tab_103"
+              class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-cyanAccent/50 transition-all"
+            >
+              SAÉ 1.03 • Câblage &amp; Banc
+            </button>
+            <button
+              type="button"
+              data-proj-filter="sae11"
+              onclick="filterProjects('sae11', this)"
+              data-i18n="proj_tab_11"
+              class="proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-cyanAccent/50 transition-all"
+            >
+              SAÉ 11 • Baiting (EN)
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- PROJECT 1: SAÉ 1.03 Certification Cuivre & Banc de Mesure -->
+          <article data-project="sae103" class="project-card glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5 border-t-2 border-t-cyanAccent">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span data-i18n="p1_badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyanAccent/15 text-cyanAccent font-semibold">SAÉ 1.03 // TÉLÉCOMS &amp; MESURES</span>
+                <span data-i18n="p1_tools" class="font-mono text-xs text-slate-400">Fluke DSX-602 Pro • GBF • Scope</span>
+              </div>
+
+              <h3 data-i18n="p1_title" class="text-xl font-bold text-white">Certification Cuivre (ACOLAN Cat.6A) &amp; Mesures sur Banc</h3>
+
+              <p data-i18n="p1_desc" class="text-sm text-slate-300 leading-relaxed">
+                Certification d'un lien permanent sur câble ACOLAN 550 FU 4P 24AWG F/UTP Cat.6A (NVP 78%, profil TIA Cat 6A Perm. Link) et reproduction physique des mesures au GBF (BK Precision 4084AWG) et à l'oscilloscope (Tektronix TBS 1072B-EDU) : longueur (Δt / Delay Skew), atténuation (IL avec charge 100 Ω) et paradiaphonie (NEXT).
+              </p>
+
+              <!-- Key Technical Finding Box -->
+              <div class="rounded-xl p-4 bg-slate-900/90 border border-slate-800 space-y-1.5">
+                <div data-i18n="p1_diag_label" class="font-mono text-xs font-bold text-amber-300">DIAGNOSTIC CLÉ — CAS ACOLAN-100 (ÉCHEC NEXT)</div>
+                <p data-i18n="p1_diag_text" class="text-xs text-slate-300 leading-relaxed">
+                  Longueur (170 ft / 51,8 m) et atténuation (21,0 dB à 500 MHz, limite 43,8 dB) conformes, mais échec NEXT sur la paire 3,6–4,5 vers 492 MHz (marge -2,1 dB côté Remote) lié à une détorsade excessive des paires sur le connecteur.
+                </p>
+              </div>
+
+              <!-- Photo Gallery Placeholders (drop images into ./assets/projects/) -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <figure class="rounded-xl overflow-hidden bg-slate-900/95 border border-slate-800">
+                  <img
+                    src="./assets/projects/sae103-fluke-acolan.jpg"
+                    alt="Fluke DSX-602 Pro ACOLAN-100 certification"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    class="w-full h-28 object-cover"
+                  />
+                  <div class="hidden h-28 w-full items-center justify-center p-3 text-center font-mono text-[11px] text-slate-400 bg-slate-900/80">
+                    <span data-i18n="photo_103_a">[Photo : Fluke DSX-602 &amp; ACOLAN-100 — ./assets/projects/sae103-fluke-acolan.jpg]</span>
+                  </div>
+                  <figcaption data-i18n="cap_103_a" class="px-2.5 py-1.5 font-mono text-[11px] text-slate-400 border-t border-slate-800/80">
+                    Rapport Fluke DSX-602 (ACOLAN-100)
+                  </figcaption>
+                </figure>
+
+                <figure class="rounded-xl overflow-hidden bg-slate-900/95 border border-slate-800">
+                  <img
+                    src="./assets/projects/sae103-oscilloscope-bench.jpg"
+                    alt="Oscilloscope and GBF measurement bench"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    class="w-full h-28 object-cover"
+                  />
+                  <div class="hidden h-28 w-full items-center justify-center p-3 text-center font-mono text-[11px] text-slate-400 bg-slate-900/80">
+                    <span data-i18n="photo_103_b">[Photo : Banc GBF &amp; Oscilloscope — ./assets/projects/sae103-oscilloscope-bench.jpg]</span>
+                  </div>
+                  <figcaption data-i18n="cap_103_b" class="px-2.5 py-1.5 font-mono text-[11px] text-slate-400 border-t border-slate-800/80">
+                    Banc GBF + Tektronix (Δt, IL, NEXT)
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Obtained Competencies -->
+            <div class="pt-4 border-t border-slate-800/80 space-y-2">
+              <div data-i18n="comp_obtained_label" class="font-mono text-[11px] uppercase tracking-wider text-cyanAccent">Compétences acquises (BUT R&amp;T)</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span data-i18n="p1_sk1" class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">Certification Cat.6A / Perm. Link</span>
+                <span data-i18n="p1_sk2" class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">Fluke DSX-602 Pro</span>
+                <span data-i18n="p1_sk3" class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">Analyse IL / NEXT / Skew</span>
+                <span data-i18n="p1_sk4" class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">Rédaction technique</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: SAÉ 11 Cybersecurity Awareness — Social Engineering Baiting -->
+          <article data-project="sae11" class="project-card glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5 border-t-2 border-t-emeraldAccent">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span data-i18n="p2_badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emeraldAccent/15 text-emeraldAccent font-semibold">SAÉ 11 // CYBERSÉCURITÉ &amp; ANGLAIS</span>
+                <span data-i18n="p2_tools" class="font-mono text-xs text-slate-400">Binôme • Pitch 10 min (EN)</span>
+              </div>
+
+              <h3 data-i18n="p2_title" class="text-xl font-bold text-white">Sensibilisation Cybersécurité : Menace « Baiting »</h3>
+
+              <p data-i18n="p2_desc" class="text-sm text-slate-300 leading-relaxed">
+                Projet en équipe avec mon binome consacré à l'attaque par appât (baiting) en ingénierie sociale : mécanismes psychologiques (curiosité, urgence, confiance), vecteurs physiques et numériques (supports piégés, faux téléchargements) et démarche de prévention.
+              </p>
+
+              <!-- Key Deliverable Box -->
+              <div class="rounded-xl p-4 bg-slate-900/90 border border-slate-800 space-y-1.5">
+                <div data-i18n="p2_out_label" class="font-mono text-xs font-bold text-emeraldAccent">LIVRABLE &amp; PRÉSENTATION ORALE (EN)</div>
+                <p data-i18n="p2_out_text" class="text-xs text-slate-300 leading-relaxed">
+                  Présentation structurée de 10 minutes en anglais illustrant des scénarios concrets de baiting, l'impact sur une organisation et les réflexes de défense (vérification des sources, contrôle des accès/médias, sensibilisation continue).
+                </p>
+              </div>
+
+              <!-- Photo Gallery Placeholder (drop image into ./assets/projects/) -->
+              <div class="grid grid-cols-1 gap-3 pt-1">
+                <figure class="rounded-xl overflow-hidden bg-slate-900/95 border border-slate-800">
+                  <img
+                    src="./assets/projects/sae11-baiting-presentation.jpg"
+                    alt="SAÉ 11 Social Engineering Baiting presentation"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    class="w-full h-28 object-cover"
+                  />
+                  <div class="hidden h-28 w-full items-center justify-center p-3 text-center font-mono text-[11px] text-slate-400 bg-slate-900/80">
+                    <span data-i18n="photo_11_a">[Photo : Présentation SAÉ 11 Baiting — ./assets/projects/sae11-baiting-presentation.jpg]</span>
+                  </div>
+                  <figcaption data-i18n="cap_11_a" class="px-2.5 py-1.5 font-mono text-[11px] text-slate-400 border-t border-slate-800/80">
+                    Support &amp; présentation en anglais — Social Engineering Baiting (avec binome)
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Obtained Competencies -->
+            <div class="pt-4 border-t border-slate-800/80 space-y-2">
+              <div data-i18n="comp_obtained_label" class="font-mono text-[11px] uppercase tracking-wider text-emeraldAccent">Compétences acquises (BUT R&amp;T)</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span data-i18n="p2_sk1" class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">Analyse Social Engineering</span>
+                <span data-i18n="p2_sk2" class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">Sensibilisation &amp; Prévention</span>
+                <span data-i18n="p2_sk3" class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">Présentation en Anglais</span>
+                <span data-i18n="p2_sk4" class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">Travail collaboratif</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. WORK EXPERIENCE & TECHNICAL PROJECTS ==================== -->
+    <section id="experience" class="py-16 border-t border-slate-800/70 reveal">
+      <div class="space-y-10">
+        
+        <!-- Section Header -->
+        <div class="space-y-2">
+          <div data-i18n="sec_03_kicker" class="font-mono text-xs uppercase tracking-widest text-cyanAccent">03 // EXPÉRIENCE PROFESSIONNELLE &amp; PROJETS TECHNIQUES</div>
+          <h2 data-i18n="exp_title" class="text-2xl sm:text-3xl font-bold text-white">Expérience Professionnelle &amp; Projets Techniques</h2>
+        </div>
+
+        <!-- Concise Technical Experience Card: Rallyware -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-indigoAccent space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span data-i18n="tech_exp_tag" class="font-mono text-xs font-semibold text-indigo-300 uppercase">Expérience Technique</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                <span data-i18n="rallyware_role">Projets d'Infrastructure &amp; Administration Système</span> — <span class="text-cyanAccent">Rallyware</span>
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-cyanAccent border border-slate-700">AWS</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-indigo-300 border border-slate-700">Ansible</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">CI/CD</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-900 text-slate-200 border border-slate-700">VPN</span>
+            </div>
+          </div>
+          <p data-i18n="rallyware_desc" class="text-sm text-slate-300 leading-relaxed">
+            Configuration et déploiement de connexions VPN sécurisées, administration de services cloud Amazon Web Services (AWS) et automatisation de l'infrastructure via GitHub Workflows et Ansible.
+          </p>
+        </div>
+
+        <!-- Field & Customer Experience (2022–2026) -->
+        <div class="space-y-4">
+          <h3 data-i18n="field_exp_title" class="text-lg font-bold text-slate-200">Expérience Terrain &amp; Relation Client (2022–2026)</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            
+            <!-- Card 1: Camping Le Val de Cesse -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <span data-i18n="exp_1_date" class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/25">
+                  Juin – Août 2025
+                </span>
+                <h4 data-i18n="exp_1_role" class="font-bold text-lg text-white">Agent polyvalent</h4>
+                <p data-i18n="exp_1_company" class="text-sm font-semibold text-cyanAccent">Camping Le Val de Cesse</p>
+              </div>
+              <p data-i18n="exp_1_desc" class="text-sm text-slate-300 leading-relaxed">
+                Accueil des clients, aide à la gestion du camping, maintenance de l'espace et réalisation de tâches polyvalentes liées au bon fonctionnement du site.
+              </p>
+            </div>
+
+            <!-- Card 2: Café Le Petit Ju -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <span data-i18n="exp_2_date" class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-indigoAccent/15 text-indigo-300 border border-indigoAccent/30">
+                  Mai – Août 2024
+                </span>
+                <h4 data-i18n="exp_2_role" class="font-bold text-lg text-white">Employé de salle / Serveur</h4>
+                <p data-i18n="exp_2_company" class="text-sm font-semibold text-indigo-300">Café Le Petit Ju</p>
+              </div>
+              <p data-i18n="exp_2_desc" class="text-sm text-slate-300 leading-relaxed">
+                Accueil client, prise des commandes, service en salle et gestion des tâches quotidiennes dans un environnement dynamique et exigeant.
+              </p>
+            </div>
+
+            <!-- Card 3: Athletic Club St Marcellois -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <span class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30">
+                  2022 – 2026
+                </span>
+                <h4 data-i18n="exp_3_role" class="font-bold text-lg text-white">Bénévole</h4>
+                <p data-i18n="exp_3_company" class="text-sm font-semibold text-emeraldAccent">Athletic Club St Marcellois</p>
+              </div>
+              <p data-i18n="exp_3_desc" class="text-sm text-slate-300 leading-relaxed">
+                Participation active au bon fonctionnement du club, soutien aux activités sportives et accueil des membres et visiteurs dans un cadre convivial.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. FILTERABLE TECHNICAL SKILLS ==================== -->
+    <section id="skills" class="py-16 border-t border-slate-800/70 reveal">
+      <div class="space-y-8">
+        
+        <!-- Section Header + Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <div data-i18n="sec_04_kicker" class="font-mono text-xs uppercase tracking-widest text-cyanAccent">04 // COMPÉTENCES TECHNIQUES</div>
+            <h2 data-i18n="skills_title" class="text-2xl sm:text-3xl font-bold text-white">Compétences Techniques</h2>
+          </div>
+
+          <!-- Interactive Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les compétences">
+            <button
+              type="button"
+              data-filter="all"
+              onclick="filterSkills('all', this)"
+              data-i18n="filter_all"
+              class="skill-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-cyanAccent text-midnight transition-all"
+            >
+              Tout
+            </button>
+            <button
+              type="button"
+              data-filter="net"
+              onclick="filterSkills('net', this)"
+              data-i18n="filter_net"
+              class="skill-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-cyanAccent/50 transition-all"
+            >
+              Réseaux &amp; Télécoms
+            </button>
+            <button
+              type="button"
+              data-filter="sysdev"
+              onclick="filterSkills('sysdev', this)"
+              data-i18n="filter_sysdev"
+              class="skill-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-cyanAccent/50 transition-all"
+            >
+              Systèmes &amp; Dev
+            </button>
+            <button
+              type="button"
+              data-filter="cloud"
+              onclick="filterSkills('cloud', this)"
+              data-i18n="filter_cloud"
+              class="skill-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-cyanAccent/50 transition-all"
+            >
+              Cloud &amp; Automation
+            </button>
+          </div>
+        </div>
+
+        <!-- Technical Skill Cards Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          
+          <!-- Card 1: Réseaux & Télécoms -->
+          <div data-category="net" class="skill-card glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-xl bg-cyanAccent/10 text-cyanAccent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_net" class="font-bold text-lg text-white">Réseaux &amp; Télécoms</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">Cisco IOS &amp; Packet Tracer</span>
+              <span data-i18n="sk_vlan" class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">VLAN &amp; Routage Inter-VLAN</span>
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">IPv4 / IPv6</span>
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">Wireshark</span>
+              <span data-i18n="sk_fiber" class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">Fibre Optique &amp; Cuivre</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Systèmes & Dev -->
+          <div data-category="sysdev" class="skill-card glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-xl bg-indigoAccent/15 text-indigo-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_sysdev" class="font-bold text-lg text-white">Systèmes &amp; Dev</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">Linux / Unix Shell (Debian)</span>
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">Python</span>
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">JavaScript (ES6+)</span>
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">HTML5 / CSS3</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Cloud & Automation -->
+          <div data-category="cloud" class="skill-card glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-xl bg-emeraldAccent/15 text-emeraldAccent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                </svg>
+              </div>
+              <h3 data-i18n="skill_cat_cloud" class="font-bold text-lg text-white">Cloud &amp; Automation</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">Services AWS</span>
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">Ansible</span>
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">CI/CD (GitHub Workflows)</span>
+              <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-900/90 text-slate-200 border border-slate-700/80">VPN (OpenVPN / WireGuard)</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. FORMATION & CERTIFICATIONS ==================== -->
+    <section id="education" class="py-16 border-t border-slate-800/70 reveal">
+      <div class="space-y-8">
+        
+        <!-- Section Header -->
+        <div class="space-y-2">
+          <div data-i18n="sec_05_kicker" class="font-mono text-xs uppercase tracking-widest text-cyanAccent">05 // FORMATION &amp; CERTIFICATIONS</div>
+          <h2 data-i18n="edu_section_title" class="text-2xl sm:text-3xl font-bold text-white">Formation &amp; Certifications</h2>
+        </div>
+
+        <!-- 3 Education Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          
+          <!-- Edu 1: BUT R&T -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-3 border-t-2 border-t-cyanAccent">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="edu_1_date" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyanAccent/15 text-cyanAccent font-semibold">2026 – En cours</span>
+                <span class="font-mono text-xs text-slate-400">Univ. Montpellier</span>
+              </div>
+              <h3 data-i18n="edu_1_title" class="font-bold text-lg text-white">BUT Réseaux et Télécommunications</h3>
+              <p data-i18n="edu_1_school" class="text-sm font-medium text-cyanAccent">IUT de Béziers (Université de Montpellier)</p>
+              <p data-i18n="edu_1_desc" class="text-sm text-slate-300 leading-relaxed">
+                Administration systèmes et réseaux, télécommunications, programmation et cybersécurité.
+              </p>
+            </div>
+          </div>
+
+          <!-- Edu 2: Baccalauréat Général -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-3 border-t-2 border-t-indigoAccent">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="edu_2_date" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-indigoAccent/15 text-indigo-300 font-semibold">2023 – 2026</span>
+                <span class="font-mono text-xs text-indigo-300 font-bold">16.20 / 20</span>
+              </div>
+              <h3 data-i18n="edu_2_title" class="font-bold text-lg text-white">Baccalauréat Général — Mention Très Bien</h3>
+              <p class="text-sm font-medium text-indigo-300">Lycée Louise Michel</p>
+              <p data-i18n="edu_2_desc" class="text-sm text-slate-300 leading-relaxed">
+                Spécialités : Mathématiques &amp; Numérique et Sciences Informatiques (NSI).
+              </p>
+            </div>
+          </div>
+
+          <!-- Edu 3: Kharkiv Specialized Lyceum No. 62 -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-3 border-t-2 border-t-emeraldAccent">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-i18n="edu_3_date" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emeraldAccent/15 text-emeraldAccent font-semibold">Diplômé en 2025</span>
+                <span class="font-mono text-xs text-emeraldAccent font-bold">164 / 200</span>
+              </div>
+              <h3 data-i18n="edu_3_title" class="font-bold text-lg text-white">Lycée Spécialisé n°62 de Kharkiv (Ukraine)</h3>
+              <p data-i18n="edu_3_sub" class="text-sm font-medium text-emeraldAccent">Enseignement secondaire complet</p>
+              <p data-i18n="edu_3_desc" class="text-sm text-slate-300 leading-relaxed">
+                Orientation académique renforcée menée en parallèle du cursus secondaire français.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 2 Certifications Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          
+          <!-- Cert 1: NIX Academy -->
+          <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-cyanAccent/10 text-cyanAccent shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h4 data-i18n="cert_1_title" class="font-bold text-base text-white">Certificat de Développement JavaScript — NIX Academy</h4>
+              <p data-i18n="cert_1_desc" class="text-sm text-slate-300 leading-relaxed">
+                Formation pratique au développement web, normes modernes JS et algorithmique.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cert 2: BIA -->
+          <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-indigoAccent/15 text-indigo-300 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h4 data-i18n="cert_2_title" class="font-bold text-base text-white">Brevet d'Initiation Aéronautique (BIA)</h4>
+              <p data-i18n="cert_2_desc" class="text-sm text-slate-300 leading-relaxed">
+                Bases théoriques en aéronautique et mécanique du vol.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT (NO GITHUB ANYWHERE) ==================== -->
+    <section id="contact" class="py-16 border-t border-slate-800/70 reveal">
+      <div class="space-y-8">
+        
+        <!-- Section Header -->
+        <div class="space-y-2">
+          <div data-i18n="sec_06_kicker" class="font-mono text-xs uppercase tracking-widest text-cyanAccent">06 // CONTACT &amp; DISPONIBILITÉ</div>
+          <h2 data-i18n="contact_title" class="text-2xl sm:text-3xl font-bold text-white">Contact &amp; Disponibilité</h2>
+        </div>
+
+        <!-- 3-Card Contact Grid (ONLY Email, Location & Mobility, University — NO GitHub) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          
+          <!-- Card 1: Email with Copy Button -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5 text-cyanAccent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider">Email</span>
+              </div>
+              <a href="mailto:mdruzhelyubov@gmail.com" class="block font-mono text-sm sm:text-base font-bold text-white hover:text-cyanAccent transition-colors break-all">
+                mdruzhelyubov@gmail.com
+              </a>
+            </div>
+            <div class="pt-1">
+              <button
+                type="button"
+                onclick="copyEmail()"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-cyanAccent hover:bg-sky-300 text-midnight transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span data-i18n="btn_copy_email">Copier l'email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Location & Mobility -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5 text-emeraldAccent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span data-i18n="contact_loc_label" class="font-mono text-xs font-semibold uppercase tracking-wider">Localisation &amp; Mobilité</span>
+              </div>
+              <div data-i18n="contact_loc_main" class="text-base sm:text-lg font-bold text-white">Béziers, France — Permis B &amp; Véhiculé</div>
+              <p data-i18n="contact_loc_sub" class="text-sm text-slate-300">Déplacements autonomes (Béziers, Narbonne, Montpellier, Occitanie)</p>
+            </div>
+          </div>
+
+          <!-- Card 3: University -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5 text-indigo-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+                <span data-i18n="contact_edu_label" class="font-mono text-xs font-semibold uppercase tracking-wider">Université</span>
+              </div>
+              <div data-i18n="contact_edu_main" class="text-base sm:text-lg font-bold text-white">IUT de Béziers • Université de Montpellier</div>
+              <p data-i18n="contact_edu_sub" class="text-sm text-slate-300">BUT Réseaux &amp; Télécommunications</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div data-i18n="footer_left" class="font-mono">
+        © 2026 <span class="text-slate-200 font-semibold">Mark Druzheliubov</span> — IUT de Béziers (Université de Montpellier)
+      </div>
+      <div data-i18n="footer_sae" class="font-mono text-slate-500">
+        Portfolio SAÉ « Se présenter » • Bilingue FR / EN
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-emeraldAccent/50 text-white shadow-2xl">
+      <svg class="w-4 h-4 text-emeraldAccent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message" class="text-xs font-mono font-medium">Adresse e-mail copiée !</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: I18N, TERMINAL, FILTERS & UI ==================== -->
+  <script>
+    // Current application state
+    let currentLang = 'fr';
+    let currentTerminalTab = 'profile';
+
+    // Full French & English Translation Dictionary
+    const translations = {
+      fr: {
+        nav_about: "À propos",
+        nav_curriculum: "Programme & TP",
+        nav_projects: "Projets SAÉ",
+        nav_experience: "Expériences",
+        nav_skills: "Compétences",
+        nav_education: "Formation",
+        nav_contact: "Contact",
+        btn_pdf: "Exporter PDF",
+
+        hero_subtitle: "Étudiant en 1ère année de BUT Réseaux & Télécommunications (IUT de Béziers)",
+        badge_car: "Permis B & Véhiculé",
+        badge_langs: "4 Langues (FR / EN / UK / RU)",
+        badge_target: "Recherche Stage / Alternance / Job Étudiant",
+        hero_summary: "Étudiant à l'Université de Montpellier (IUT de Béziers), j'allie une solide formation en réseaux, télécommunications et systèmes Linux à un parcours professionnel démarré dès 14 ans. Entièrement mobile grâce à mon permis B et mon véhicule personnel, je suis prêt à m'investir dans des projets techniques exigeants.",
+        hero_cta_projects: "Voir mes Projets SAÉ",
+        hero_cta_contact: "Me contacter",
+
+        sec_01_kicker: "01 // PROFIL & MOBILITÉ",
+        about_title: "À propos & Mobilité",
+        about_p1: "Dès l'âge de 14 ans, j'ai choisi d'acquérir une expérience concrète du monde du travail en acceptant des missions variées : service en salle, soutien logistique lors d'événements sportifs et gestion polyvalente en camping. Ce démarrage précoce m'a appris l'autonomie, la résistance au stress et la capacité à m'intégrer rapidement dans n'importe quelle équipe.",
+        about_p2: "Titulaire d’un double baccalauréat franco-ukrainien et parlant quatre langues, je me consacre aujourd’hui à mes études dans le cadre du cursus de premier cycle « Réseaux & Télécommunications » à l’Institut universitaire de technologie de Béziers (IUT de Béziers)",
+        soft_label: "Savoir-être & Qualités",
+        soft_1: "Souriant",
+        soft_2: "Ponctuel",
+        soft_3: "Sociable",
+        soft_4: "Autonome",
+
+        mob_card_title: "Permis B & Véhiculé",
+        mob_badge: "100% Autonome",
+        mob_card_desc: "Titulaire du permis B et disposant de mon véhicule personnel, je bénéficie d'une mobilité géographique totale sur Béziers, Narbonne, Montpellier et toute la région Occitanie pour un job étudiant, un stage ou une alternance.",
+
+        lang_block_title: "Langues (4 langues maîtrisées)",
+        lang_uk_ru: "Ukrainien & Russe",
+        lang_native: "Langues maternelles",
+        lang_fr: "Français",
+        lang_fr_lvl: "Niveau académique (C1)",
+        lang_en: "Anglais",
+        lang_en_lvl: "Courant & Technique (C1)",
+
+        sec_02_kicker: "02 // IUT DE BÉZIERS • PROGRAMME NATIONAL",
+        curr_title: "Programme BUT R&T (1ère Année) & Travaux Pratiques Marquants",
+        curr_intro: "La première année du Bachelor Universitaire de Technologie Réseaux & Télécommunications à l'IUT de Béziers repose sur 3 compétences fondamentales déclinées chaque semaine en travaux pratiques (TP) et Situations d'Apprentissage et d'Évaluation (SAÉ).",
+        comp_1_kicker: "COMPÉTENCE 01 // ADMINISTRER",
+        comp_1_title: "Administrer les réseaux et l'Internet",
+        comp_1_desc: "Architecture des réseaux locaux, routage et commutation, adressage IPv4/IPv6, services réseau (DHCP, DNS) et administration des systèmes Linux.",
+        comp_2_kicker: "COMPÉTENCE 02 // CONNECTER",
+        comp_2_title: "Connecter les entreprises et les usagers",
+        comp_2_desc: "Télécommunications, physique et transmission du signal, câblage cuivre structuré, fibre optique et déploiement des accès sans fil.",
+        comp_3_kicker: "COMPÉTENCE 03 // PROGRAMMER",
+        comp_3_title: "Créer des outils informatiques pour les R&T",
+        comp_3_desc: "Algorithmique, scripting Python pour l'automatisation réseau, technologies web et sensibilisation aux bonnes pratiques de cybersécurité.",
+
+        labs_subtitle: "Travaux Pratiques (TP) & Projets Réalisés en Laboratoire",
+        lab_1_badge: "TP 01 // RÉSEAUX",
+        lab_1_meta: "Cisco • Wireshark",
+        lab_1_title: "TP Architecture Réseau & Switching (Cisco / Wireshark)",
+        lab_1_desc: "Configuration de réseaux locaux segmentés (VLAN, routage inter-VLAN, adressage IPv4/IPv6) et analyse de trames réseau en temps réel sous Wireshark.",
+        lab_2_badge: "TP 02 // TÉLÉCOMS",
+        lab_2_meta: "Cuivre • Fibre Optique",
+        lab_2_title: "TP Télécommunications & Transmission du Signal",
+        lab_2_desc: "Mesures physiques sur supports cuivre et fibre optique, étude de l'atténuation, modulation de signaux et caractérisation des lignes de transmission.",
+        lab_3_badge: "TP 03 // SYSTÈMES & CODE",
+        lab_3_meta: "Debian Linux • Python",
+        lab_3_title: "TP Administration Linux & Scripting Python",
+        lab_3_desc: "Gestion de systèmes Debian/Linux en ligne de commande (droits, processus, services réseau) et développement de scripts Python pour le traitement de données et l'automatisation.",
+        lab_4_badge: "SAÉ 04 // CYBERSÉCURITÉ",
+        lab_4_meta: "Projet d'équipe • Anglais",
+        lab_4_title: "SAÉ Sensibilisation à la Cybersécurité (Projet en équipe & Anglais)",
+        lab_4_desc: "Conception et présentation en anglais d'un projet de sensibilisation aux menaces d'ingénierie sociale (phishing / baiting) et bonnes pratiques d'hygiène numérique.",
+
+        sec_proj_kicker: "02B // PORTFOLIO DE PROJETS • SAÉ BUT R&T",
+        proj_section_title: "Projets SAÉ — Certification Cuivre & Cybersécurité",
+        proj_section_sub: "Études de cas détaillées issues de mes Situations d'Apprentissage et d'Évaluation : mesures physiques, diagnostic de câblage structuré et sensibilisation aux menaces d'ingénierie sociale.",
+        proj_tab_all: "Tous les SAÉ (2)",
+        proj_tab_103: "SAÉ 1.03 • Câblage & Banc",
+        proj_tab_11: "SAÉ 11 • Baiting (EN)",
+
+        p1_badge: "SAÉ 1.03 // TÉLÉCOMS & MESURES",
+        p1_tools: "Fluke DSX-602 Pro • GBF • Scope",
+        p1_title: "Certification Cuivre (ACOLAN Cat.6A) & Mesures sur Banc",
+        p1_desc: "Certification d'un lien permanent sur câble ACOLAN 550 FU 4P 24AWG F/UTP Cat.6A (NVP 78%, profil TIA Cat 6A Perm. Link) et reproduction physique des mesures au GBF (BK Precision 4084AWG) et à l'oscilloscope (Tektronix TBS 1072B-EDU) : longueur (Δt / Delay Skew), atténuation (IL avec charge 100 Ω) et paradiaphonie (NEXT).",
+        p1_diag_label: "DIAGNOSTIC CLÉ — CAS ACOLAN-100 (ÉCHEC NEXT)",
+        p1_diag_text: "Longueur (170 ft / 51,8 m) et atténuation (21,0 dB à 500 MHz, limite 43,8 dB) conformes, mais échec NEXT sur la paire 3,6–4,5 vers 492 MHz (marge -2,1 dB côté Remote) lié à une détorsade excessive des paires sur le connecteur.",
+        photo_103_a: "[Photo : Fluke DSX-602 & ACOLAN-100 — ./assets/projects/sae103-fluke-acolan.jpg]",
+        cap_103_a: "Rapport Fluke DSX-602 (ACOLAN-100)",
+        photo_103_b: "[Photo : Banc GBF & Oscilloscope — ./assets/projects/sae103-oscilloscope-bench.jpg]",
+        cap_103_b: "Banc GBF + Tektronix (Δt, IL, NEXT)",
+        comp_obtained_label: "Compétences acquises (BUT R&T)",
+        p1_sk1: "Certification Cat.6A / Perm. Link",
+        p1_sk2: "Fluke DSX-602 Pro",
+        p1_sk3: "Analyse IL / NEXT / Skew",
+        p1_sk4: "Rédaction technique",
+
+        p2_badge: "SAÉ 11 // CYBERSÉCURITÉ & ANGLAIS",
+        p2_tools: "Binôme • Pitch 10 min (EN)",
+        p2_title: "Sensibilisation Cybersécurité : Menace « Baiting »",
+        p2_desc: "Projet en équipe avec mon binome consacré à l'attaque par appât (baiting) en ingénierie sociale : mécanismes psychologiques (curiosité, urgence, confiance), vecteurs physiques et numériques (supports piégés, faux téléchargements) et démarche de prévention.",
+        p2_out_label: "LIVRABLE & PRÉSENTATION ORALE (EN)",
+        p2_out_text: "Présentation structurée de 10 minutes en anglais illustrant des scénarios concrets de baiting, l'impact sur une organisation et les réflexes de défense (vérification des sources, contrôle des accès/médias, sensibilisation continue).",
+        photo_11_a: "[Photo : Présentation SAÉ 11 Baiting — ./assets/projects/sae11-baiting-presentation.jpg]",
+        cap_11_a: "Support & présentation en anglais — Social Engineering Baiting (avec binome)",
+        p2_sk1: "Analyse Social Engineering",
+        p2_sk2: "Sensibilisation & Prévention",
+        p2_sk3: "Présentation en Anglais",
+        p2_sk4: "Travail collaboratif",
+
+        sec_03_kicker: "03 // EXPÉRIENCE PROFESSIONNELLE & PROJETS TECHNIQUES",
+        exp_title: "Expérience Professionnelle & Projets Techniques",
+        tech_exp_tag: "Expérience Technique",
+        rallyware_role: "Projets d'Infrastructure & Administration Système",
+        rallyware_desc: "Configuration et déploiement de connexions VPN sécurisées, administration de services cloud Amazon Web Services (AWS) et automatisation de l'infrastructure via GitHub Workflows et Ansible.",
+        field_exp_title: "Expérience Terrain & Relation Client (2022–2026)",
+        exp_1_date: "Juin – Août 2025",
+        exp_1_role: "Agent polyvalent",
+        exp_1_company: "Camping Le Val de Cesse",
+        exp_1_desc: "Accueil des clients, aide à la gestion du camping, maintenance de l'espace et réalisation de tâches polyvalentes liées au bon fonctionnement du site.",
+        exp_2_date: "Mai – Août 2024",
+        exp_2_role: "Employé de salle / Serveur",
+        exp_2_company: "Café Le Petit Ju",
+        exp_2_desc: "Accueil client, prise des commandes, service en salle et gestion des tâches quotidiennes dans un environnement dynamique et exigeant.",
+        exp_3_role: "Bénévole",
+        exp_3_company: "Athletic Club St Marcellois",
+        exp_3_desc: "Participation active au bon fonctionnement du club, soutien aux activités sportives et accueil des membres et visiteurs dans un cadre convivial.",
+
+        sec_04_kicker: "04 // COMPÉTENCES TECHNIQUES",
+        skills_title: "Compétences Techniques",
+        filter_all: "Tout",
+        filter_net: "Réseaux & Télécoms",
+        filter_sysdev: "Systèmes & Dev",
+        filter_cloud: "Cloud & Automation",
+        skill_cat_net: "Réseaux & Télécoms",
+        sk_vlan: "VLAN & Routage Inter-VLAN",
+        sk_fiber: "Fibre Optique & Cuivre",
+        skill_cat_sysdev: "Systèmes & Dev",
+        skill_cat_cloud: "Cloud & Automation",
+
+        sec_05_kicker: "05 // FORMATION & CERTIFICATIONS",
+        edu_section_title: "Formation & Certifications",
+        edu_1_date: "2026 – En cours",
+        edu_1_title: "BUT Réseaux et Télécommunications",
+        edu_1_school: "IUT de Béziers (Université de Montpellier)",
+        edu_1_desc: "Administration systèmes et réseaux, télécommunications, programmation et cybersécurité.",
+        edu_2_title: "Baccalauréat Général — Mention Très Bien",
+        edu_2_desc: "Spécialités : Mathématiques & Numérique et Sciences Informatiques (NSI).",
+        edu_3_date: "Diplômé en 2025",
+        edu_3_title: "Lycée Spécialisé n°62 de Kharkiv (Ukraine)",
+        edu_3_sub: "Enseignement secondaire complet",
+        edu_3_desc: "Orientation académique renforcée menée en parallèle du cursus secondaire français.",
+        cert_1_title: "Certificat de Développement JavaScript — NIX Academy",
+        cert_1_desc: "Formation pratique au développement web, normes modernes JS et algorithmique.",
+        cert_2_title: "Brevet d'Initiation Aéronautique (BIA)",
+        cert_2_desc: "Bases théoriques en aéronautique et mécanique du vol.",
+
+        sec_06_kicker: "06 // CONTACT & DISPONIBILITÉ",
+        contact_title: "Contact & Disponibilité",
+        btn_copy_email: "Copier l'email",
+        contact_loc_label: "Localisation & Mobilité",
+        contact_loc_main: "Béziers, France — Permis B & Véhiculé",
+        contact_loc_sub: "Déplacements autonomes (Béziers, Narbonne, Montpellier, Occitanie)",
+        contact_edu_label: "Université",
+        contact_edu_main: "IUT de Béziers • Université de Montpellier",
+        contact_edu_sub: "BUT Réseaux & Télécommunications",
+        toast_copied: "Adresse e-mail copiée dans le presse-papiers !",
+        footer_left: "© 2026 Mark Druzheliubov — IUT de Béziers (Université de Montpellier)",
+        footer_sae: "Portfolio SAÉ « Se présenter » • Bilingue FR / EN"
+      },
+      en: {
+        nav_about: "About",
+        nav_curriculum: "Electives & Lab Work",
+        nav_projects: "SAÉ Projects",
+        nav_experience: "Experience",
+        nav_skills: "Skills",
+        nav_education: "Education",
+        nav_contact: "Contact",
+        btn_pdf: "Export PDF",
+
+        hero_subtitle: "1st-Year Student in University Bachelor of Technology in Networks & Telecommunications (Beziers University Institute of Technology)",
+        badge_car: "Driving License & Own Car",
+        badge_langs: "4 Languages (FR / EN / UK / RU)",
+        badge_target: "Seeking Internship / Work-Study / Student Job",
+        hero_summary: "Studying at the University of Montpellier (Beziers University Institute of Technology), I combine strong foundations in networking, telecommunications, and Linux systems with hands-on work experience started at age 14. Fully mobile with my driving license and personal car, I am ready to contribute to demanding technical projects.",
+        hero_cta_projects: "View my SAÉ Projects",
+        hero_cta_contact: "Contact me",
+
+        sec_01_kicker: "01 // PROFILE & MOBILITY",
+        about_title: "About & Mobility",
+        about_p1: "Since I was 14, I have strived to take on real responsibility by performing a wide variety of tasks: waiting tables at a restaurant, organizing sporting events, and handling diverse duties at campgrounds. Starting early taught me independence, resilience, and the ability to quickly integrate into any team.",
+        about_p2: "With a dual French-Ukrainian high school diploma and fluency in four languages, I am currently pursuing a University Bachelor of Technology in “Networks and Telecommunications” at the Beziers University Institute of Technology with the goal of building reliable and secure infrastructures.",
+        soft_label: "Soft Skills & Strengths",
+        soft_1: "Positive & Smiling",
+        soft_2: "Punctual",
+        soft_3: "Sociable",
+        soft_4: "Autonomous",
+
+        mob_card_title: "Driving License & Own Car",
+        mob_badge: "100% Mobile",
+        mob_card_desc: "Holding a driving license and owning a personal vehicle, I have complete geographical autonomy across Béziers, Narbonne, Montpellier, and the Occitanie region for a student job, internship (stage), or work-study program (alternance).",
+
+        lang_block_title: "Languages (4 Spoken Languages)",
+        lang_uk_ru: "Ukrainian & Russian",
+        lang_native: "Native languages",
+        lang_fr: "French",
+        lang_fr_lvl: "Academic level (C1)",
+        lang_en: "English",
+        lang_en_lvl: "Fluent & Technical (C1)",
+
+        sec_02_kicker: "02 // BEZIERS UNIVERSITY INSTITUTE OF TECHNOLOGY • NATIONAL PROGRAM",
+        curr_title: "1st-Year University Bachelor of Technology Electives & Lab Work",
+        curr_intro: "The first year of the University Bachelor of Technology in Networks & Telecommunications at Beziers University Institute of Technology is structured around 3 core competencies practiced weekly in laboratory sessions (TP) and field work.",
+        comp_1_kicker: "COMPETENCY 01 // ADMINISTER",
+        comp_1_title: "Administer Networks & the Internet",
+        comp_1_desc: "Local network architecture, routing & switching, IPv4/IPv6 addressing, network services (DHCP, DNS), and Linux system administration.",
+        comp_2_kicker: "COMPETENCY 02 // CONNECT",
+        comp_2_title: "Connect Enterprises & Users",
+        comp_2_desc: "Telecommunications, signal physics and transmission, structured copper cabling, optical fiber, and wireless network deployment.",
+        comp_3_kicker: "COMPETENCY 03 // PROGRAM",
+        comp_3_title: "Build IT Tools for Networks & Telecom",
+        comp_3_desc: "Algorithms, Python scripting for network automation, web technologies, and cybersecurity best practices.",
+
+        labs_subtitle: "Hands-On Lab Work & Team Projects",
+        lab_1_badge: "LAB 01 // NETWORKS",
+        lab_1_meta: "Cisco • Wireshark",
+        lab_1_title: "Network Architecture & Switching Lab Work (Cisco / Wireshark)",
+        lab_1_desc: "Configuring segmented local networks (VLANs, inter-VLAN routing, IPv4/IPv6 addressing) and performing real-time packet analysis with Wireshark.",
+        lab_2_badge: "LAB 02 // TELECOMS",
+        lab_2_meta: "Copper • Optical Fiber",
+        lab_2_title: "Telecommunications & Signal Transmission Lab Work",
+        lab_2_desc: "Physical measurements on copper and optical fiber media, signal attenuation analysis, modulation, and transmission line characterization.",
+        lab_3_badge: "LAB 03 // SYSTEMS & CODE",
+        lab_3_meta: "Debian Linux • Python",
+        lab_3_title: "Linux Administration & Python Scripting Lab Work",
+        lab_3_desc: "Command-line management of Debian/Linux systems (permissions, processes, network services) and developing Python scripts for data processing and automation.",
+        lab_4_badge: "FIELD WORK 04 // CYBERSECURITY",
+        lab_4_meta: "Team Project • English",
+        lab_4_title: "Cybersecurity Awareness Field Work (Team Project & English Pitch)",
+        lab_4_desc: "Designing and presenting in English a cybersecurity awareness project addressing social engineering threats (phishing / baiting) and digital hygiene best practices.",
+
+        sec_proj_kicker: "02B // PROJECT PORTFOLIO • BUT R&T SAÉ",
+        proj_section_title: "SAÉ Projects — Copper Certification & Cybersecurity",
+        proj_section_sub: "Case studies from my Learning & Assessment Projects (SAÉ): physical measurements, structured cabling diagnostics, and social engineering awareness.",
+        proj_tab_all: "All SAÉs (2)",
+        proj_tab_103: "SAÉ 1.03 • Cabling & Bench",
+        proj_tab_11: "SAÉ 11 • Baiting (EN)",
+
+        p1_badge: "SAÉ 1.03 // TELECOMS & MEASUREMENTS",
+        p1_tools: "Fluke DSX-602 Pro • FBG • Scope",
+        p1_title: "Copper Certification (ACOLAN Cat.6A) & Bench Measurements",
+        p1_desc: "Permanent Link certification on ACOLAN 550 FU 4P 24AWG F/UTP Cat.6A cable (NVP 78%, TIA Cat 6A Perm. Link profile) and physical bench verification with a function generator (BK Precision 4084AWG) and oscilloscope (Tektronix TBS 1072B-EDU): length (Δt / Delay Skew), attenuation (IL with 100 Ω load), and near-end crosstalk (NEXT).",
+        p1_diag_label: "KEY FINDING — ACOLAN-100 CASE (NEXT FAIL)",
+        p1_diag_text: "Length (170 ft / 51.8 m) and insertion loss (21.0 dB at 500 MHz vs. 43.8 dB limit) passed, but NEXT on pair 3,6–4,5 around 492 MHz failed (-2.1 dB margin on Remote side) due to excessive pair untwisting at the connector.",
+        photo_103_a: "[Photo: Fluke DSX-602 & ACOLAN-100 — ./assets/projects/sae103-fluke-acolan.jpg]",
+        cap_103_a: "Fluke DSX-602 Report (ACOLAN-100)",
+        photo_103_b: "[Photo: Function Gen & Oscilloscope Bench — ./assets/projects/sae103-oscilloscope-bench.jpg]",
+        cap_103_b: "Function Gen + Tektronix Bench (Δt, IL, NEXT)",
+        comp_obtained_label: "Obtained Competencies (BUT R&T)",
+        p1_sk1: "Cat.6A / Perm. Link Certification",
+        p1_sk2: "Fluke DSX-602 Pro",
+        p1_sk3: "IL / NEXT / Skew Analysis",
+        p1_sk4: "Technical Reporting",
+
+        p2_badge: "SAÉ 11 // CYBERSECURITY & ENGLISH",
+        p2_tools: "Duo • 10-min Pitch (EN)",
+        p2_title: "Cybersecurity Awareness: « Baiting » Threat",
+        p2_desc: "Team project with my wingman focusing on social engineering baiting attacks: psychological triggers (curiosity, urgency, trust), physical and digital lures (infected media, deceptive downloads), and prevention strategies.",
+        p2_out_label: "DELIVERABLE & ORAL PRESENTATION (EN)",
+        p2_out_text: "Structured 10-minute presentation in English covering real-world baiting scenarios, organizational impact, and defensive habits (source verification, media/access hygiene, user training).",
+        photo_11_a: "[Photo: SAÉ 11 Baiting Presentation — ./assets/projects/sae11-baiting-presentation.jpg]",
+        cap_11_a: "Slides & pitch in English — Social Engineering Baiting (with classmate)",
+        p2_sk1: "Social Engineering Analysis",
+        p2_sk2: "Security Awareness",
+        p2_sk3: "English Presentation",
+        p2_sk4: "Team Collaboration",
+
+        sec_03_kicker: "03 // WORK EXPERIENCE & TECHNICAL PROJECTS",
+        exp_title: "Work Experience & Technical Projects",
+        tech_exp_tag: "Technical Experience",
+        rallyware_role: "Infrastructure & System Administration Projects",
+        rallyware_desc: "Configuration and deployment of secure VPN connections, administration of Amazon Web Services (AWS) cloud services, and infrastructure automation using GitHub Workflows and Ansible.",
+        field_exp_title: "Field & Customer Service Experience (2022–2026)",
+        exp_1_date: "June – August 2025",
+        exp_1_role: "Multi-skilled Staff",
+        exp_1_company: "'Le Val De Cesse' Camping site",
+        exp_1_desc: "Customer reception, campsite management support, site maintenance, and versatile tasks ensuring smooth daily operations.",
+        exp_2_date: "May – August 2024",
+        exp_2_role: "Waiter / Dining Room Staff",
+        exp_2_company: "Café Le Petit Ju",
+        exp_2_desc: "Customer welcome, order taking, table service, and daily operations in a fast-paced, demanding environment.",
+        exp_3_role: "Volunteer",
+        exp_3_company: "Athletic Club St Marcellois",
+        exp_3_desc: "Active contribution to club operations, supporting sports events, and welcoming members and visitors.",
+
+        sec_04_kicker: "04 // TECHNICAL SKILLS",
+        skills_title: "Technical Skills",
+        filter_all: "All",
+        filter_net: "Networks & Telecom",
+        filter_sysdev: "Systems & Dev",
+        filter_cloud: "Cloud & Automation",
+        skill_cat_net: "Networks & Telecom",
+        sk_vlan: "VLANs & Inter-VLAN Routing",
+        sk_fiber: "Optical Fiber & Copper",
+        skill_cat_sysdev: "Systems & Dev",
+        skill_cat_cloud: "Cloud & Automation",
+
+        sec_05_kicker: "05 // EDUCATION & CERTIFICATIONS",
+        edu_section_title: "Education & Certifications",
+        edu_1_date: "2026 – Present",
+        edu_1_title: "University Bachelor of Technology in Networks and Telecommunications",
+        edu_1_school: "Beziers University Institute of Technology (University of Montpellier)",
+        edu_1_desc: "Systems and networks administration, telecommunications, programming, and cybersecurity.",
+        edu_2_title: "Baccalauréat Général — Highest Honors (Mention Très Bien)",
+        edu_2_desc: "Majors: Mathematics & Computer Science (NSI).",
+        edu_3_date: "Graduated 2025",
+        edu_3_title: "Kharkiv Specialized High School No. 62 (Ukraine)",
+        edu_3_sub: "Complete Secondary Education",
+        edu_3_desc: "Reinforced academic track completed alongside the French high school curriculum.",
+        cert_1_title: "JavaScript Development Certificate — NIX Academy",
+        cert_1_desc: "Hands-on training in web development, modern JS standards, and algorithms.",
+        cert_2_title: "Aeronautical Initiation Certificate",
+        cert_2_desc: "Theoretical foundations in aeronautics and flight mechanics.",
+
+        sec_06_kicker: "06 // CONTACT & AVAILABILITY",
+        contact_title: "Contact & Availability",
+        btn_copy_email: "Copy email",
+        contact_loc_label: "Location & Mobility",
+        contact_loc_main: "Béziers, France — Driving License & Own Car",
+        contact_loc_sub: "Autonomous commuting (Béziers, Narbonne, Montpellier, Occitanie)",
+        contact_edu_label: "University",
+        contact_edu_main: "Beziers University Institute of Technology • University of Montpellier",
+        contact_edu_sub: "University Bachelor of Technology in Networks & Telecommunications",
+        toast_copied: "Email address copied to clipboard!",
+        footer_left: "© 2026 Mark Druzheliubov — Beziers University Institute of Technology (University of Montpellier)",
+        footer_sae: "SAÉ « Se présenter » Portfolio • Bilingual FR / EN"
+      }
+    };
+
+    // Render Simulated Terminal Content based on active tab & language
+    function renderTerminal() {
+      const container = document.getElementById('terminal-content');
+      if (!container) return;
+
+      if (currentTerminalTab === 'profile') {
+        const statusVal = currentLang === 'fr'
+          ? '"1ère année BUT Réseaux & Télécommunications"'
+          : '"1st-Year University Bachelor of Technology in Networks & Telecommunications"';
+        const univVal = currentLang === 'fr'
+          ? '"IUT de Béziers (Université de Montpellier)"'
+          : '"Beziers University Institute of Technology (University of Montpellier)"';
+        const mobilityVal = currentLang === 'fr'
+          ? '"Permis B + Véhicule personnel — 100% autonome"'
+          : '"Driving License + Own Car — 100% autonomous"';
+        const langVal = currentLang === 'fr'
+          ? '"UK/RU (Natif), FR (C1), EN (C1)"'
+          : '"UK/RU (Native), FR (C1), EN (C1)"';
+
+        container.innerHTML = `
+          <div class="space-y-1.5">
+            <div><span class="text-emeraldAccent">mark@iut-beziers:~$</span> <span class="text-white">cat profile.yml</span></div>
+            <div class="pl-2 border-l border-slate-800 space-y-1.5 text-xs pt-1">
+              <div><span class="text-cyanAccent">status:</span> <span class="text-amber-300">${statusVal}</span></div>
+              <div><span class="text-cyanAccent">university:</span> <span class="text-slate-200">${univVal}</span></div>
+              <div><span class="text-cyanAccent">mobility:</span> <span class="text-emeraldAccent">${mobilityVal}</span></div>
+              <div><span class="text-cyanAccent">languages:</span> <span class="text-indigo-300">${langVal}</span></div>
+            </div>
+            <div class="pt-3"><span class="text-emeraldAccent">mark@iut-beziers:~$</span> <span class="inline-block w-2 h-4 bg-cyanAccent align-middle cursor-blink"></span></div>
+          </div>
+        `;
+      } else {
+        const lines = currentLang === 'fr'
+          ? [
+              '[MOBILITÉ] Permis B + Véhicule personnel — 100% autonome',
+              '[ZONE]     Béziers, Narbonne, Montpellier & Occitanie',
+              '[SAÉ]      SAÉ 1.03 Fluke/Cat.6A & SAÉ 11 Baiting (EN)',
+              '[OBJECTIF] Stage / Alternance / Job Étudiant R&T & Cyber'
+            ]
+          : [
+              '[MOBILITY] Driving License + Own Car — 100% autonomous',
+              '[AREA]     Béziers, Narbonne, Montpellier & Occitanie',
+              '[SAÉS]     SAÉ 1.03 Fluke/Cat.6A & SAÉ 11 Baiting (EN)',
+              '[TARGET]   Internship / Work-Study / Student Job in R&T'
+            ];
+
+        container.innerHTML = `
+          <div class="space-y-2">
+            <div><span class="text-emeraldAccent">mark@iut-beziers:~$</span> <span class="text-white">./mobility_&amp;_goals.sh</span></div>
+            <div class="space-y-1.5 text-xs pt-1">
+              <div class="text-emeraldAccent">${lines[0]}</div>
+              <div class="text-cyanAccent">${lines[1]}</div>
+              <div class="text-indigo-300">${lines[2]}</div>
+              <div class="text-amber-300">${lines[3]}</div>
+            </div>
+            <div class="pt-2"><span class="text-emeraldAccent">mark@iut-beziers:~$</span> <span class="inline-block w-2 h-4 bg-cyanAccent align-middle cursor-blink"></span></div>
+          </div>
+        `;
+      }
+    }
+
+    // Switch Terminal Tabs (profile.yml vs mobility_&_goals.sh)
+    function switchTerminalTab(tab) {
+      currentTerminalTab = tab;
+      const tabProfile = document.getElementById('tab-profile');
+      const tabMobility = document.getElementById('tab-mobility');
+
+      if (tab === 'profile') {
+        tabProfile.className = 'flex-1 py-2.5 px-3 sm:px-4 text-left flex items-center gap-2 border-b-2 border-cyanAccent bg-slate-800/50 text-cyanAccent font-semibold transition-colors';
+        tabMobility.className = 'flex-1 py-2.5 px-3 sm:px-4 text-left flex items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors';
+      } else {
+        tabMobility.className = 'flex-1 py-2.5 px-3 sm:px-4 text-left flex items-center gap-2 border-b-2 border-cyanAccent bg-slate-800/50 text-cyanAccent font-semibold transition-colors';
+        tabProfile.className = 'flex-1 py-2.5 px-3 sm:px-4 text-left flex items-center gap-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors';
+      }
+
+      renderTerminal();
+    }
+
+    // Switch Language (FR / EN) with instant DOM update
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnFr = document.getElementById('btn-lang-fr');
+      const btnEn = document.getElementById('btn-lang-en');
+
+      if (lang === 'fr') {
+        btnFr.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition-all duration-200 bg-cyanAccent text-midnight shadow-sm';
+        btnEn.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition-all duration-200 text-slate-400 hover:text-white';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition-all duration-200 bg-cyanAccent text-midnight shadow-sm';
+        btnFr.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition-all duration-200 text-slate-400 hover:text-white';
+      }
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      renderTerminal();
+    }
+
+    // Filter SAÉ Projects Tab
+    function filterProjects(projectKey, clickedBtn) {
+      document.querySelectorAll('.proj-filter-btn').forEach((btn) => {
+        btn.className = 'proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-cyanAccent/50 transition-all';
+      });
+      clickedBtn.className = 'proj-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-cyanAccent text-midnight transition-all';
+
+      const cards = document.querySelectorAll('.project-card');
+      const grid = document.getElementById('projects-grid');
+
+      cards.forEach((card) => {
+        const cardProj = card.getAttribute('data-project');
+        if (projectKey === 'all' || cardProj === projectKey) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (projectKey === 'all') {
+        grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+      } else {
+        grid.className = 'grid grid-cols-1 gap-6';
+      }
+    }
+
+    // Filter Technical Skills by Category
+    function filterSkills(category, clickedBtn) {
+      document.querySelectorAll('.skill-filter-btn').forEach((btn) => {
+        btn.className = 'skill-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-cyanAccent/50 transition-all';
+      });
+      clickedBtn.className = 'skill-filter-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-cyanAccent text-midnight transition-all';
+
+      document.querySelectorAll('.skill-card').forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Copy Email to Clipboard using safe execCommand fallback + Toast
+    function copyEmail() {
+      const email = 'mdruzhelyubov@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+
+      // Show confirmation toast
+      const toast = document.getElementById('copy-toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = translations[currentLang].toast_copied;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    // Mobile Menu Toggle & Scroll Reveal Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize default French view & terminal
+      setLanguage('fr');
+
+      // Mobile navigation toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(isHidden));
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // IntersectionObserver for subtle section animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+  </script>
+  <!-- Lightbox для просмотра фото проектов -->
+<style>
+  .project-photo-trigger {
+    cursor: zoom-in;
+  }
+
+  .photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(5, 9, 18, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      backdrop-filter 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.28s;
+  }
+
+  .photo-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+    background: rgba(5, 9, 18, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      backdrop-filter 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  .photo-lightbox__stage {
+    position: relative;
+    max-width: min(92vw, 1400px);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transform: scale(0.9) translateY(14px);
+    opacity: 0;
+    transition:
+      transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.24s ease-out;
+  }
+
+  .photo-lightbox.is-open .photo-lightbox__stage {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+
+  .photo-lightbox__img {
+    display: block;
+    max-width: 100%;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    cursor: zoom-out;
+  }
+
+  .photo-lightbox__caption {
+    color: #e6ecf8;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    text-align: center;
+    max-width: 80ch;
+    opacity: 0.9;
+  }
+
+  .photo-lightbox__close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(18, 25, 42, 0.75);
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .photo-lightbox__close:hover {
+    background: rgba(35, 48, 78, 0.95);
+    transform: scale(1.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-lightbox,
+    .photo-lightbox__stage,
+    .photo-lightbox__close {
+      transition: none !important;
+    }
+  }
+</style>
+
+<div class="photo-lightbox" id="projectPhotoLightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <button type="button" class="photo-lightbox__close" id="projectLightboxClose" aria-label="Закрыть">&times;</button>
+  <figure class="photo-lightbox__stage" id="projectLightboxStage">
+    <img class="photo-lightbox__img" id="projectLightboxImg" src="" alt="">
+    <figcaption class="photo-lightbox__caption" id="projectLightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<script>
+  (() => {
+    const lightbox = document.getElementById('projectPhotoLightbox');
+    const lightboxImg = document.getElementById('projectLightboxImg');
+    const lightboxCaption = document.getElementById('projectLightboxCaption');
+    const closeBtn = document.getElementById('projectLightboxClose');
+    if (!lightbox || !lightboxImg || !closeBtn) return;
+
+    const targetPattern = /\/assets\/projects\/(sae103-fluke-acolan|sae103-oscilloscope-bench|sae11-baiting-presentation)\.(jpg|jpeg|png|webp)$/i;
+    let lastFocused = null;
+
+    const getCaptionText = (img) => {
+      const card = img.closest('article, .card, .project-card, figure, li, .item') || img.parentElement;
+      if (!card) return img.alt || '';
+      const explicitCaption = card.querySelector('figcaption, .caption, .photo-caption, [class*="caption"]');
+      if (explicitCaption && explicitCaption.textContent.trim()) {
+        return explicitCaption.textContent.trim();
+      }
+      return img.alt || '';
+    };
+
+    const openLightbox = (img, triggerEl) => {
+      lastFocused = triggerEl || img;
+      const fullSrc = img.currentSrc || img.getAttribute('src');
+      if (!fullSrc) return;
+
+      lightboxImg.src = fullSrc;
+      lightboxImg.alt = img.alt || '';
+      const caption = getCaptionText(img);
+      lightboxCaption.textContent = caption;
+      lightboxCaption.style.display = caption ? '' : 'none';
+
+      lightbox.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        lightbox.classList.add('is-open');
+      });
+      closeBtn.focus({ preventScroll: true });
+    };
+
+    const closeLightbox = () => {
+      if (!lightbox.classList.contains('is-open')) return;
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus({ preventScroll: true });
+      }
+    };
+
+    const markProjectImages = () => {
+      document.querySelectorAll('img').forEach((img) => {
+        const src = img.getAttribute('src') || '';
+        if (targetPattern.test(src)) {
+          img.classList.add('project-photo-trigger');
+          if (!img.hasAttribute('tabindex')) img.setAttribute('tabindex', '0');
+          if (!img.hasAttribute('role')) img.setAttribute('role', 'button');
+        }
+      });
+    };
+
+    markProjectImages();
+
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest('img');
+      if (img && targetPattern.test(img.getAttribute('src') || '')) {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(img, img);
+        return;
+      }
+
+      if (e.target === lightbox || e.target === lightboxImg || e.target === closeBtn) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+        return;
+      }
+
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('img.project-photo-trigger')) {
+        e.preventDefault();
+        openLightbox(e.target, e.target);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
